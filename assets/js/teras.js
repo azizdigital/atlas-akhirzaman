@@ -24,7 +24,7 @@
 
   /* ---------- menu ---------- */
   A.MENU = [['utama', 'Utama', 'Home', 'rumah', 'p'], ['garis', 'Garis masa', 'Timeline', 'masa', 'p'], ['tanda', 'Penjejak tanda', 'Sign tracker', 'bendera', 'p'], ['kajian', 'Kajian mendalam', 'In-depth studies', 'kanta', 'p'],
-    ['tokoh', 'Tokoh', 'Figures', 'orang', 'j'], ['salasilah', 'Salasilah', 'Lineage', 'pokok', 'j'], ['peta', 'Peta', 'Map', 'peta', 'j'], ['relik', 'Relik', 'Relics', 'gerbang', 'j'], ['simbol', 'Simbol dan kumpulan', 'Symbols and groups', 'segi', 'j'], ['galeri', 'Galeri', 'Gallery', 'foto', 'j'],
+    ['tokoh', 'Figura', 'Figures', 'orang', 'j'], ['salasilah', 'Salasilah', 'Lineage', 'pokok', 'j'], ['peta', 'Peta', 'Map', 'peta', 'j'], ['relik', 'Relik', 'Relics', 'gerbang', 'j'], ['simbol', 'Simbol dan kumpulan', 'Symbols and groups', 'segi', 'j'], ['galeri', 'Galeri', 'Gallery', 'foto', 'j'],
     ['pustaka', 'Perpustakaan', 'Library', 'buku', 'r'], ['khilaf', 'Banding pendapat', 'Compare views', 'banding', 'r'], ['hadis', 'Semakan hadis', 'Hadith check', 'semak', 'r'], ['dakwaan', 'Dakwaan disemak', 'Claims checked', 'awas', 'r'], ['rak', 'Rak lain', 'Other shelf', 'rak', 'r'],
     ['simpanan', 'Simpanan saya', 'My saved items', 'simpan', 's']];
   var KUMP = { p: ['Peristiwa', 'Events'], j: ['Jelajah', 'Explore'], r: ['Rujukan', 'References'], s: ['Saya', 'Mine'] };
@@ -36,7 +36,7 @@
     $('nav').setAttribute('aria-label', T('Bahagian', 'Sections'));
     $('bawah').innerHTML = [['utama', 'rumah'], ['garis', 'masa'], ['kajian', 'kanta'], ['peta', 'peta'], ['pustaka', 'buku']].map(function (x) { return '<a href="#/' + x[0] + '"' + (h === x[0] ? ' aria-current="page"' : '') + '>' + A.ik(x[1]) + (x[0] === 'kajian' ? T('Kajian', 'Studies') : x[0] === 'pustaka' ? T('Pustaka', 'Library') : A.nama(x[0])) + '</a>'; }).join('') + '<button data-lagi>' + A.ik('lagi') + T('Lagi', 'More') + '</button>';
     var th = R.getAttribute('data-theme');
-    $('atas').innerHTML = '<button class="jm" data-ke="utama" aria-label="' + T('Utama', 'Home') + '"><img src="assets/img/mark.png" alt=""></button><button class="btn" id="cariBtn">' + A.ik('cari') + '<span>' + T('Cari tanda, tokoh, tempat, simbol', 'Search signs, figures, places, symbols') + '<span class="kk"> (Ctrl+K)</span></span></button>' +
+    $('atas').innerHTML = '<button class="jm" data-ke="utama" aria-label="' + T('Utama', 'Home') + '"><img src="assets/img/mark.png" alt=""></button><button class="btn" id="cariBtn">' + A.ik('cari') + '<span>' + T('Cari tanda, figura, tempat, simbol', 'Search signs, figures, places, symbols') + '<span class="kk"> (Ctrl+K)</span></span></button>' +
       '<button class="btn off" id="offBtn" hidden><i></i><span></span></button>' +
       '<div class="seg" role="group" aria-label="' + T('Bahasa', 'Language') + '"><button data-lang="bm" aria-pressed="' + (A.lang === 'bm') + '">BM</button><button data-lang="en" aria-pressed="' + (A.lang === 'en') + '">EN</button></div>' +
       '<div class="tema" role="group" aria-label="' + T('Tema', 'Theme') + '">' + [['dark', 'Dark', '#0b1533'], ['light', 'Light', '#f4f7f7'], ['emerald', 'Emerald', '#1f7a55']].map(function (t) { return '<button data-tema="' + t[0] + '" title="' + t[1] + '" aria-label="' + T('Tema ', 'Theme: ') + t[1] + '" aria-pressed="' + (th === t[0]) + '"><i style="background:' + t[2] + '"></i></button>'; }).join('') + '</div>' +
@@ -83,7 +83,7 @@
       var D = A.D, O = []; function tb(j, k, t, s, x) { t = String(t).replace(/\*/g, ''); s = String(s).replace(/\*/g, ''); O.push({ j: j, k: k, t: t, s: s, nt: normal(t), n: normal(t + ' ' + s + ' ' + (x || '')) }); } var g = function (o) { return o ? o[A.lang] || o.bm : ''; };
       A.MENU.forEach(function (m) { tb(T('Halaman', 'Page'), 'ke:' + m[0], T(m[1], m[2]), '', m[1] + ' ' + m[2]); });
       D.garis.forEach(function (x) { tb(T('Garis masa', 'Timeline'), 'buka:garis:' + x.id, g(x.tajuk), g(x.ringkas), x.isi.map(g).join(' ')); });
-      D.tokoh.forEach(function (x) { tb(T('Tokoh', 'Figure'), 'buka:tokoh:' + x.id, g(x.nama), g(x.gelaran), x.isi.map(g).join(' ')); });
+      D.tokoh.forEach(function (x) { tb(T('Figura', 'Figure'), 'buka:tokoh:' + x.id, g(x.nama), g(x.gelaran), x.isi.map(g).join(' ')); });
       D.tempat.forEach(function (x) { tb(T('Tempat', 'Place'), 'buka:tempat:' + x.id, g(x.nama), g(x.ringkas), x.isi.map(g).join(' ')); });
       D.tanda.forEach(function (x) { tb(T('Tanda', 'Sign'), 'buka:tanda:' + x.id, g(x.tajuk), g(x.huraian)); });
       D.khilaf.forEach(function (x) { tb(T('Pendapat', 'Views'), 'buka:khilaf:' + x.id, g(x.soalan), g(x.ringkas), x.pendapat.map(function (p) { return g(p); }).join(' ')); });
