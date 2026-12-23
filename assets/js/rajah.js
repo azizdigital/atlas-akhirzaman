@@ -3,7 +3,7 @@
   'use strict';
   var A = window.AAZ, T = A.T;
   function teks(x, y, s, o) { o = o || {}; var b = String(s).split('|'); return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || 'middle') + '" font-size="' + (o.z || 15) + '"' + (o.b ? ' font-weight="600"' : '') + ' fill="' + (o.f || 'var(--ink)') + '" font-family="' + (o.tj ? 'var(--tj)' : 'var(--bd)') + '">' + b.map(function (t, i) { return '<tspan x="' + x + '" dy="' + (i ? (o.z || 15) * 1.2 : 0) + '">' + A.esc(t) + '</tspan>'; }).join('') + '</text>'; }
-  function svg(w, h, tajuk, isi, kl) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + A.esc(tajuk) + '" class="' + (kl || '') + '">' + isi + '</svg>'; }
+  function svg(w, h, tajuk, isi, kl, hidup) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="' + (hidup ? 'group' : 'img') + '" aria-label="' + A.esc(tajuk) + '" class="' + (kl || '') + '">' + isi + '</svg>'; }
   A.rajah = {
     /* cakera sepuluh tanda besar; tiap nombor boleh ditekan */
     cakera: function (hidup, pilih) {
@@ -11,7 +11,7 @@
       var s = '<circle cx="350" cy="290" r="205" fill="none" stroke="var(--aks)" stroke-width="1.5"/><circle cx="350" cy="290" r="178" fill="none" stroke="var(--aks)" stroke-width="16" stroke-dasharray="1 17.64" opacity=".7"/><circle cx="350" cy="290" r="150" fill="var(--rail)" stroke="var(--line)"/>';
       for (var i = 0; i < 10; i++) { var a = (i * 36 - 90) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), x = 350 + 205 * c, y = 290 + 205 * sn, on = i === pilih, n = N[i][A.lang === 'en' ? 1 : 0], lx = 350 + 238 * c, ly = 290 + 238 * sn, an = Math.abs(c) < .1 ? 'middle' : c > 0 ? 'start' : 'end', dua = n.indexOf('|') > 0; if (i === 0) ly -= 4; if (i === 5) ly += 16; else if (i && !dua) ly += 5; else if (dua) ly -= 3; s += '<g class="t"' + (hidup ? ' data-buka="tanda:besar-' + (i + 1) + '" role="button" tabindex="0" aria-label="' + (i + 1) + '. ' + A.esc(n.replace('|', ' ')) + '"' : '') + '><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (on ? 27 : 22) + '" fill="' + (on ? 'var(--aks)' : 'var(--bg)') + '" stroke="var(--aks)" stroke-width="2"/>' + teks(x.toFixed(1), (y + 6).toFixed(1), i + 1, { z: 17, b: 1, f: on ? 'var(--aksi)' : 'var(--ink)' }) + teks(lx.toFixed(1), ly.toFixed(1), n, { a: an, f: on ? 'var(--aks)' : 'var(--ink)', b: on }) + '</g>'; }
       s += teks(350, 278, T('Sepuluh', 'Ten major'), { z: 32, tj: 1 }) + teks(350, 316, T('tanda besar', 'signs'), { z: 32, tj: 1 });
-      return svg(700, 580, T('Cakera sepuluh tanda besar', 'Dial of the ten major signs'), s, 'cakera');
+      return svg(700, 580, T('Cakera sepuluh tanda besar', 'Dial of the ten major signs'), s, 'cakera', hidup);
     },
     /* empat puluh hari Dajjal (hadis an-Nawwas, Muslim 2937) */
     hari40: function () {

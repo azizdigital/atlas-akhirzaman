@@ -31,8 +31,11 @@
     n13: '<text x="50" y="62" text-anchor="middle" font-size="34" font-family="var(--tj)" fill="currentColor" stroke="none">13·33</text>',
     pokok: '<path d="M50 90V50M50 66 34 54M50 60l16-12"/><path d="M26 50c-10-2-10-16 0-18 0-14 18-18 24-8 8-10 26-4 24 10 10 4 8 18-4 18-8 8-18 6-22 0-6 6-18 6-22-2z"/>',
     suria: '<circle cx="50" cy="52" r="17"/><path d="M50 24V12M50 92V80M22 52H10M90 52H78M30 32l-8-8M78 80l-8-8M70 32l8-8M22 80l8-8"/>',
+    sungai: '<path d="M22 50L42 18l10 14 8-10 20 28z" fill="currentColor"/><path d="M6 62c10-8 18-8 28 0s18 8 28 0 18-8 32 0M6 78c10-8 18-8 28 0s18 8 28 0 18-8 32 0"/>',
+    gua: '<path d="M8 84C12 44 28 18 50 18s38 26 42 66zM34 84c0-20 6-32 16-32s16 12 16 32z"/><path d="M34 84c0-20 6-32 16-32s16 12 16 32z" fill="currentColor"/><circle cx="76" cy="18" r="7"/>',
     alkimia: '<circle cx="50" cy="50" r="38"/><path d="M50 14 19 70h62z"/><path d="M34 44h32v26H34z"/><circle cx="50" cy="57" r="10"/>'
   };
+  A.lukisan = function (n) { return LK[n] ? sv(LK[n]) : ''; };
   function rupa(x) { var f = A.D.gambarIdx[(x.gambar || [])[0]]; return x.lukis && LK[x.lukis] ? sv(LK[x.lukis]) : f ? '<img src="' + f.fail + '" alt="" loading="lazy">' : '<span class="mono">' + esc(g(x.nama).replace(/^(The|Kesatria|Mesyuarat|Angka) /, '').charAt(0)) + '</span>'; }
   var JS = { simbol: ['Simbol', 'Symbols'], kumpulan: ['Kumpulan', 'Groups'], kisah: ['Kisah', 'Stories'], agama: ['Akhir zaman dalam agama lain', 'End times in other religions'] };
   A.hal.simbol = function (el, l) {

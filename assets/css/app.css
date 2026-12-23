@@ -115,3 +115,5 @@ mark{background:color-mix(in srgb,var(--aks) 35%,transparent);color:inherit;bord
 @media print{#nav,#atas,#bawah,.isi-bab,.btn{display:none!important}#app{display:block}}
 
 .wira>img{object-position:50% 12%}.cartaw .zum{position:static;flex-direction:row;margin-bottom:.6rem}
+.ingat{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--aks);border-radius:10px;padding:.8rem 1rem;margin:0 0 1.2rem}#lihat .cp a{color:inherit}
+.tiadaf svg:not(.i){width:74px;height:74px;color:var(--aks)}
